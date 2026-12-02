@@ -1,13 +1,17 @@
 ---
+import { Image } from 'astro:assets';
+import drink1 from '../assets/drink-1.png';
+import drink2 from '../assets/drink-2.png';
+import drink3 from '../assets/drink-3.png';
 import Layout from '../layouts/Layout.astro';
 
 const cardList = [
 	{
-		title: 'Coca-Cola',
+		title: 'Coca-cola',
 		content: 'Boisson gazeuse, sucrée et rafraîchissante.',
 		buttonText: 'Commander',
 		button2Text: 'Commander & ouvrir',
-		image: '/drink-1.png',
+		image: drink1,
 		imageAlt: 'Cocktail jaune avec cerise et tranche d\'orange',
 	},
 	{
@@ -15,15 +19,15 @@ const cardList = [
 		content: 'Limonade sucré, parfait pour se rafraîchir.',
 		buttonText: 'Commander',
 		button2Text: 'Commander & ouvrir',
-		image: '/drink-2.png',
+		image: drink2,
 		imageAlt: 'Cocktail jaune servi dans un verre bas',
 	},
 	{
-		title: 'Peace Tea Framboise',
+		title: 'Peace Tea Fremboise',
 		content: 'Thé glacé à la framboise, parfait pour les amateurs de saveurs fruitées.',
 		buttonText: 'Commander',
 		button2Text: 'Commander & ouvrir',
-		image: '/drink-3.png',
+		image: drink3,
 		imageAlt: 'Cocktail jaune avec tranche d\'orange et romarin',
 	},
 
@@ -32,10 +36,18 @@ const cardList = [
 
 <Layout>
 	<div class="cards">
-		{cardList.map((card) => (
+		{cardList.map((card, index) => (
 			<article class="card">
 				<div class="card-content">
-					<img class="card-image" src={card.image} alt={card.imageAlt} />
+					<div class="card-image-wrap">
+						<Image
+							class="card-image"
+							src={card.image}
+							alt={card.imageAlt}
+							loading="eager"
+							fetchpriority={index === 0 ? 'high' : 'auto'}
+						/>
+					</div>
 					<div class="card-copy">
 						<h2>{card.title}</h2>
 						<p>{card.content}</p>
@@ -67,15 +79,15 @@ const cardList = [
 	}
 
 	.card {
-		background: #1c1c3052;
-		border: 1px solid rgba(63, 54, 31, 0.24);
+		background: #171720;
+		border: 1px solid rgba(255, 255, 255, 0.1);
 		border-radius: 14px;
-		box-shadow: 0 16px 34px rgba(0, 0, 0, 0.2);
+		box-shadow: 0 10px 24px rgba(0, 0, 0, 0.2);
 		display: flex;
 		flex-direction: column;
 		min-height: 560px;
-		padding: clamp(20px, 3vw, 36px);
-		transition: filter 180ms ease, transform 180ms ease;
+		padding: clamp(18px, 2.5vw, 30px);
+		transition: border-color 220ms ease, box-shadow 220ms ease, transform 220ms ease;
 	}
 
 	.card-content {
@@ -84,26 +96,33 @@ const cardList = [
 		width: 100%;
 	}
 
-	.card-image {
-		background: linear-gradient(180deg, rgba(255, 202, 58, 0.24) 0%, rgba(255, 202, 58, 0.12) 100%);
-		border-radius: 12px;
-		display: block;
-		height: clamp(280px, 30vw, 360px);
+	.card-image-wrap {
+		background: #12121a;
+		border-radius: 10px;
 		margin-bottom: 20px;
+		position: relative;
+	}
+
+	.card-image {
+		border-radius: inherit;
+		display: block;
+		filter: drop-shadow(0 8px 10px rgba(0, 0, 0, 0.2));
+		height: clamp(280px, 30vw, 360px);
 		object-fit: contain;
+		padding: 6px;
 		width: 100%;		
 	}
 
 	.card:hover {
-		border-color: #ffca3a;
-		box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+		border-color: rgba(255, 202, 58, 0.5);
+		box-shadow: 0 14px 30px rgba(0, 0, 0, 0.28);
 		transform: translateY(-3px);
 	}
 
 	.card h2 {
-		color: #fff;
+		color: #fffaf0;
 		font-family: 'Trebuchet MS', sans-serif;
-		font-size: 1.15rem;
+		font-size: clamp(1.05rem, 1.4vw, 1.25rem);
 		letter-spacing: 0.02em;
 		margin: 0 0 12px;
 	}
@@ -128,7 +147,7 @@ const cardList = [
 	.card-actions .button {
 		background: #ffca3a;
 		border: 1px solid #ffca3a;
-		border-radius: 7px;
+		border-radius: 8px;
 		color: #2e2e3a;
 		cursor: pointer;
 		font-family: 'Trebuchet MS', sans-serif;
@@ -144,6 +163,11 @@ const cardList = [
 		border-color: #9c6615;
 		color: #fff;
 		transform: translateY(-1px);
+	}
+
+	.card-actions .button:focus-visible {
+		outline: 2px solid #fff;
+		outline-offset: 3px;
 	}
 
 	.canopen {
@@ -231,9 +255,13 @@ const cardList = [
 			grid-template-columns: minmax(80px, 30%) minmax(0, 1fr);
 		}
 
-		.card-image {
+		.card-image-wrap {
 			height: 104px;
 			margin-bottom: 0;
+		}
+
+		.card-image {
+			height: 100%;
 		}
 
 		.card-copy {
@@ -273,10 +301,9 @@ const cardList = [
 			padding: 10px;
 		}
 
-		.card-image {
+		.card-image-wrap {
 			height: 80px;
 		}
-
 		.card h2 {
 			font-size: 0.85rem;
 		}
@@ -298,9 +325,6 @@ const cardList = [
 </style>
 <script>
     const actionButtons = document.querySelectorAll<HTMLButtonElement>('.button[data-action]');
-	const pendingButtons = new WeakSet<HTMLButtonElement>();
-	const lastClickByButton = new WeakMap<HTMLButtonElement, number>();
-	const DOUBLE_CLICK_GUARD_MS = 300;
 
 	const openCanButton = document.getElementById('open-can');
     const toast = document.querySelector('[data-toast]');
@@ -338,13 +362,9 @@ const cardList = [
 	document.addEventListener('bluetooth-message', (event) => {
 		const code = (event as CustomEvent<{ code: number }>).detail?.code;
 		const boissons: Record<number, string> = {
-			1: 'Commande Coca-Cola reçue',
-			2: 'Commande Minute Maid reçue',
-			3: 'Commande Peace Tea reçue',
-			4: 'Commande d’ouverture reçue',
-			5: 'Commande Coca-Cola avec ouverture reçue',
-			6: 'Commande Minute Maid avec ouverture reçue',
-			7: 'Commande Peace Tea avec ouverture reçue',
+			1: 'Bière rouge reçue',
+			2: 'Bière bleue reçue',
+			3: 'Bière jaune reçue',
 		};
 		if (code && boissons[code]) showToast(boissons[code]);
 	});
@@ -358,7 +378,7 @@ const cardList = [
 
 		try {
 			await rxCharacteristic.writeValue(new Uint8Array([4]));
-			showToast('Détection du labyrinthe démarrée');
+			showToast('Demande d\'ouverture de canette envoyée');
 		} catch (error) {
 			console.error("Erreur d'envoi:", error);
 			alert("Erreur lors de l'envoi de la commande. La connexion est-elle perdue ?");
@@ -370,6 +390,7 @@ const cardList = [
     actionButtons.forEach((button) => {
 		const card = button.closest('article');
 		const cardIndex = card ? Array.from(card.parentElement?.children ?? []).indexOf(card) : -1;
+		const beverageName = card?.querySelector('h2')?.textContent?.trim();
 		const action = button.dataset.action;
 
         button.addEventListener('click', async () => {
@@ -382,34 +403,22 @@ const cardList = [
                 return;
             }
 
-			if (pendingButtons.has(button) ||
-				Date.now() - (lastClickByButton.get(button) ?? 0) < DOUBLE_CLICK_GUARD_MS) {
-				return;
-			}
-
-			if (cardIndex < 0) return;
-
-			pendingButtons.add(button);
-			lastClickByButton.set(button, Date.now());
-
             try {
+				if (cardIndex < 0 || !beverageName) return;
 				// 1-3 : commander uniquement
 				// 5-7 : commander puis ouvrir
 				const commande = action === 'order-open' ? cardIndex + 5 : cardIndex + 1;
                 
 				await rxCharacteristic.writeValue(new Uint8Array([commande]));
-				showToast(`Commande ${commande} envoyée`);
+				showToast(`Commande ${beverageName} envoyée`);
                 
-                console.log(`Commande ${commande} envoyée !`);
+                console.log(`Commande ${beverageName} envoyée !`);
 
             } catch (error) {
-				lastClickByButton.delete(button);
                 console.error("Erreur d'envoi:", error);
                 alert("Erreur lors de l'envoi de la commande. La connexion est-elle perdue ?");
 				document.body.dataset.robotConnected = 'false';
 				rxCharacteristic = null;
-			} finally {
-				pendingButtons.delete(button);
             }
         });
     });
