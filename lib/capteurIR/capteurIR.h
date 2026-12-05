@@ -5,9 +5,10 @@
 */
 #include <stdio.h>
 #include <Arduino.h>
+#include "timer2.h"
 
 // Define model and input pin:
 #define sensor A0 
 
-// Retourne true lorsque le rack est a la distance demandee, en centimetres.
+//fonction 
 bool distanceRack(float distanceVoulue);
