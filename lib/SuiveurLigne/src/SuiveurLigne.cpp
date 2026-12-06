@@ -17,6 +17,11 @@ bool voitLigne(uint8_t pin)
   return (analogRead(pin) > SEUIL_LIGNE) == LIGNE_VALEUR_HAUTE;
 }
 
+bool vois3Lignes()
+{
+  return voitLigne(PIN_GAUCHE) && voitLigne(PIN_CENTRE) && voitLigne(PIN_DROITE);
+}
+
 void avance_ligne(float v_left, float v_right){
   MOTOR_SetSpeed(RIGHT, v_right);
   MOTOR_SetSpeed(LEFT,  v_left);

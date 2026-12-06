@@ -6,50 +6,92 @@ Date: 17 novembre 2026
 */
 
 #include "WirelessCommand.h"
-
+#include <LibRobus.h>
+#include "SuiveurLigne.h"
+#include "Mouvement.h"
+#define VITESSE_ROBOT 0.3
+#define DISTANCE_SUP_CANNETTE 0.07
 
 cmdEsp commandeEsp = AUCUNE_COMMANDE;
+void avancerACannette(cmdEsp cmd);
 void setup() 
 {
+  init_suiveurLigne();
+  BoardInit();
   initWirelessCommand();
   Serial.begin(9600);
   Serial.println("Initialisation du robot bière");
+  UCSR2B &= ~(1 << TXEN2);  // RX2 seulement, la pin 16 n'est plus à 5V
 }
 void loop() 
 {
-  cmdEsp commande = lireCommandeSansFil();
+  commandeEsp = lireCommandeSansFil();
+// suiveurAfficherCapteurs();
+// delay(50);
+  switch (commandeEsp) 
+  {
+    case DEMANDE_COCA_COLA:
+      avancerACannette(commandeEsp);
+      break;
 
-switch (commande) {
-  case DEMANDE_COCA_COLA:
-    Serial.println("Demande de Coca-Cola reçue");
-    
-    break;
+    case DEMANDE_MINUTE_MAID:
+      avancerACannette(commandeEsp);
+      break;
+    case DEMANDE_PEACE_TEA:
+      avancerACannette(commandeEsp);
+      break;
+    case DEMANDE_OUVRIR:
+      Serial.println("Demande d'ouverture reçue");
+      break;
+    case DEMANDE_COCA_COLA_OUVERTURE:
+      Serial.println("Demande d'ouverture de Coca-Cola reçue");
+      break;
+    case DEMANDE_MINUTE_MAID_OUVERTURE:
+      Serial.println("Demande d'ouverture de Minute Maid reçue");
+      break;
+    case DEMANDE_PEACE_TEA_OUVERTURE:
+      Serial.println("Demande d'ouverture de Peace Tea reçue");
+      // Ajouter les actions correspondantes plus tard.
+      break;
 
-  case DEMANDE_MINUTE_MAID:
-    Serial.println("Demande de Minute Maid reçue");
+    case AUCUNE_COMMANDE:
+    default:
+      
+      break;
+  }
+  commandeEsp = AUCUNE_COMMANDE;
 
-   break;
-  case DEMANDE_PEACE_TEA:
-    Serial.println("Demande de Peace Tea reçue");
-   break;
-  case DEMANDE_OUVRIR:
-    Serial.println("Demande d'ouverture reçue");
-   break;
-  case DEMANDE_COCA_COLA_OUVERTURE:
-    Serial.println("Demande d'ouverture de Coca-Cola reçue");
-   break;
-  case DEMANDE_MINUTE_MAID_OUVERTURE:
-    Serial.println("Demande d'ouverture de Minute Maid reçue");
-   break;
-  case DEMANDE_PEACE_TEA_OUVERTURE:
-    Serial.println("Demande d'ouverture de Peace Tea reçue");
-    // Ajouter les actions correspondantes plus tard.
-    break;
+}
+void avancerACannette(cmdEsp cmd)
+{
+  while(!vois3Lignes()) //il se rend jusqu'à l'ouvreur de canette
+  {
+    suiveurLigne(VITESSE_ROBOT);
+  }
+  arret();
+  avance_m(DISTANCE_SUP_CANNETTE,VITESSE_ROBOT);
+  tourner_deg(90,VITESSE_ROBOT);
 
-  case AUCUNE_COMMANDE:
-
-  default:
-    
-    break;
- }
+  while(!vois3Lignes())//il se rend jusqu'à l'intersection des 3 canettes
+  {
+    suiveurLigne(VITESSE_ROBOT);
+  }
+  arret();
+  avance_m(DISTANCE_SUP_CANNETTE,VITESSE_ROBOT);
+  arret();
+  switch(cmd)
+  {
+    case DEMANDE_COCA_COLA:
+      tourner_deg(90,VITESSE_ROBOT);
+      break;
+    case DEMANDE_MINUTE_MAID:
+      tourner_deg(-90,VITESSE_ROBOT);
+      break;
+    case DEMANDE_PEACE_TEA:
+      
+      break;
+    default:
+      Serial.println("Commande inconnue pour avancer vers canette");
+         break;        
+  }
 }
