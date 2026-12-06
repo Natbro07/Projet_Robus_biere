@@ -8,7 +8,7 @@ static const uint8_t PIN_GAUCHE = A4;
 static const uint8_t PIN_CENTRE = A5;
 static const uint8_t PIN_DROITE = A6;
 
-static const int SEUIL_LIGNE = 400;
+static const int SEUIL_LIGNE = 300;
 static const bool LIGNE_VALEUR_HAUTE = true;
 
 // Vitesse max globale
@@ -31,5 +31,8 @@ bool suiveurLigne(float vitesse); // RETURN TRUE QUAND LA FONCTION EST APPELÉ
 void suivreLigneDistance(float distance_m, float vitesse);
 
 void suiveurAfficherCapteurs(); // AFFICHE LES VALEURS DES PINS ANALOGUE DES CAPTEURS
+
+bool vois3Lignes();
+
 
 #endif

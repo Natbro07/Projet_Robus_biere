@@ -227,10 +227,10 @@ void BLUETOOTH_println(String msg){
 void BLUETOOTH_setCallback(void (*f)()){
   BT_func = f;
 };
-
-void serialEvent2(){
+//il faut désactiver ici sinon serialEvent2() est appelé ici donc les octets peuvent etre manqués lorts de notre lecture 
+/*void serialEvent2(){
   BT_func();
-};
+};*/
 
 void BLUETOOTH_readCallback(){
   String inputString;

@@ -29,6 +29,7 @@
 // }
 cmdEsp lireCommandeSansFil() {
   while (Serial2.available()) {
+   
     const int received = Serial2.read();
     if (received == '\r' || received == '\n') {
       continue;
@@ -48,5 +49,5 @@ cmdEsp lireCommandeSansFil() {
 void initWirelessCommand()
 {
   // UART2 du Mega (broches 16 TX, 17 RX), même débit que l'ESP32.
-  Serial2.begin(115200);
+  Serial2.begin(9600);
 }
