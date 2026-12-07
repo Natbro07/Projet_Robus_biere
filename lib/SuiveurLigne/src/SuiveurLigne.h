@@ -13,7 +13,7 @@ static const bool LIGNE_VALEUR_HAUTE = true;
 
 // Vitesse max globale
 static const float VITESSE_MAX = 0.25; 
-static const float k_sync2 = 0.005;
+static const float k_sync2 = 0.002;
 
 // Réglages pour des virages plus secs
 static const float VIRAGE_BASE   = 0.90; // Virage initial plus agressif (était 0.22)

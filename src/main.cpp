@@ -13,10 +13,16 @@ Date: 17 novembre 2026
 #define VITESSE_ROBOT 0.3
 #define DISTANCE_SUP_CANNETTE 0.07
 #define DISTANCE_RECULE_CANETTE -0.07
+#define DISTANCE_CANETTE 20
+#define NB_ECHANTILLON_CANETTE 30
+#define ANGLE_AJUSTEMENT_CAN 5
+float tabDistanceCanette[NB_ECHANTILLON_CANETTE][2];
 
 cmdEsp commandeEsp = AUCUNE_COMMANDE;
 void avancerACannette(cmdEsp cmd);
 void revenirALouvreur(cmdEsp cmd);
+int getAngleCanette();
+
 
 void setup() 
 {
@@ -31,7 +37,7 @@ void setup()
 void loop() 
 {
   commandeEsp = lireCommandeSansFil();
-  Serial.println(distanceCapteur());
+//  Serial.println(distanceCapteur());
 // suiveurAfficherCapteurs();
 // delay(50);
   switch (commandeEsp) 
@@ -98,21 +104,54 @@ void avancerACannette(cmdEsp cmd)
     default:
       break;        
   }
-  while(!vois3Lignes())//il se rend jusqu'à la canette
+  while(!vois3Lignes())//il arrête à la canette
   {
     suiveurLigne(VITESSE_ROBOT);
   }
  
   arret();
   avance_m(DISTANCE_RECULE_CANETTE,VITESSE_ROBOT);
-  tourner_deg(180,VITESSE_ROBOT);
+  tourner_deg(170,VITESSE_ROBOT);
   /*while(!voitLigne(PIN_CENTRE))//il se rend jusqu'à la canette
   {
     tourner_deg(1,VITESSE_ROBOT,false);
   }*/
+  for(int i = 0; i<NB_ECHANTILLON_CANETTE;i++)
+  {
+    tourner_deg(1,VITESSE_ROBOT);
+   
+    tabDistanceCanette[i][0] = distanceCapteur();
+    tabDistanceCanette[i][1] = i;
+    Serial.print("a"+String(i)+":"+"d");
+    Serial.println(tabDistanceCanette[i][0]);
+     // arret();
+    //  break;
+    
+
+    
+  
+  }
+  delay(1000);
+  tourner_deg(-(NB_ECHANTILLON_CANETTE-getAngleCanette()-ANGLE_AJUSTEMENT_CAN),VITESSE_ROBOT);
+  delay(1000);
+  avance_m(DISTANCE_RECULE_CANETTE,VITESSE_ROBOT);
   
 }
 void revenirALouvreur(cmdEsp cmd)
 {
 
+}
+int getAngleCanette()
+{
+  float bonneDistance = 1000; 
+  int angle = 0;
+  for(int i = 0; i<NB_ECHANTILLON_CANETTE;i++)
+  {
+    if(tabDistanceCanette[i][0] <= bonneDistance)
+    {
+      bonneDistance = tabDistanceCanette[i][0];
+      angle = tabDistanceCanette[i][1];
+    }
+  }
+  return angle;
 }
