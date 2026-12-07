@@ -59,7 +59,7 @@ void tourner_deg(float angle, float vitesse){
       stable++;
     }
     sortie = constrain(sortie, -vitesse, vitesse);
-
+    
     tourne(sortie, -sortie);
     delay(dt_ms);
   }

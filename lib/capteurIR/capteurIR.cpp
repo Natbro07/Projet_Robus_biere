@@ -16,6 +16,12 @@ volatile int compteurCapteur = 0;
 float sum = 0;
 int nbreEchantillon = 0;
 
+void initCapteurIR()
+{
+  initTimer2();
+  pinMode(sensor1, INPUT);
+}
+
 /*
 * @résumé 
 * @param distance a partir de laquelle on veut un arret du robot
@@ -23,6 +29,7 @@ int nbreEchantillon = 0;
 * @details Utilise le timer3 pour fair ela moyenne de la distance lu par le capteur
 * @return true si la distance est atteinte et le robot doit s'arreter, false sinon.
 */
+
 bool distanceRack(float distanceVoulue)
 {
   float distance = 0; 
@@ -74,6 +81,6 @@ float distanceCapteur()
     sum = 0;
     //Serial.print("Distance:");
     //Serial.println(distance);
-
-  return distance; //Avance
+    return distance;
+  }
 }

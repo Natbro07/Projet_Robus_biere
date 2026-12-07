@@ -16,9 +16,9 @@ static const float VITESSE_MAX = 0.25;
 static const float k_sync2 = 0.005;
 
 // Réglages pour des virages plus secs
-static const float VIRAGE_BASE   = 0.40; // Virage initial plus agressif (était 0.22)
-static const float SCALE         = 0.04; // Montée en puissance plus rapide (était 0.02)
-static const float VIRAGE_MAX    = 0.90; // Autorise une forte correction (était 0.50)
+static const float VIRAGE_BASE   = 0.50; // Virage initial plus agressif (était 0.22)
+static const float SCALE         = 0.1; // Montée en puissance plus rapide (était 0.02)
+static const float VIRAGE_MAX    = 1; // Autorise une forte correction (était 0.50)
 
 void init_suiveurLigne();
 
@@ -32,7 +32,6 @@ void suivreLigneDistance(float distance_m, float vitesse);
 
 void suiveurAfficherCapteurs(); // AFFICHE LES VALEURS DES PINS ANALOGUE DES CAPTEURS
 
-bool vois3Lignes();
-
+bool vois3Lignes(); // RETOURNE TRUE SI LES 3 CAPTEURS VOIENT UNE LIGNE
 
 #endif
