@@ -15,11 +15,16 @@
 volatile int compteurCapteur = 0;
 float sum = 0;
 int nbreEchantillon = 0;
+float tabDistance[10];
 
 void initCapteurIR()
 {
   initTimer2();
   pinMode(sensor1, INPUT);
+  for(int i = 0; i < 10; i++)
+  {
+    tabDistance[i] = 0;
+  }
 }
 
 /*
@@ -64,23 +69,29 @@ float distanceCapteur()
 {
   float distance = 0; 
   int nbreAttendue = 10;
-  if(compteurCapteur >=  10)
-  {
+//  if(compteurCapteur >=  10)
+//  {
     compteurCapteur = 0;
     float volts1 = analogRead(sensor1)*0.0048828125;
     //float volts2  =analogRead(sensor2)*0.0048828125;
     //float volts = volts1 + volts2;
-    sum = sum + volts1;
-    nbreEchantillon++;
-  }
-  if(nbreEchantillon >= nbreAttendue)
-  {
-    float moy = (sum / nbreAttendue);
+    
+    //nbreEchantillon++;
+    tabDistance[nbreEchantillon++] = volts1;
+    float moy = 0;
+    for(int i = 0; i < nbreAttendue; i++)
+    {
+      moy += tabDistance[i];
+    }
+    moy = moy / nbreAttendue;
     distance = 30*pow(moy, -1.173);
-    nbreEchantillon = 0;
-    sum = 0;
-    //Serial.print("Distance:");
-    //Serial.println(distance);
-    return distance;
-  }
+    if(nbreEchantillon >= nbreAttendue)
+    {
+      nbreEchantillon = 0;
+    }
+   
+//  }
+
+  
+  return distance;
 }

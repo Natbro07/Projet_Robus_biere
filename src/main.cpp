@@ -9,6 +9,7 @@ Date: 17 novembre 2026
 #include <LibRobus.h>
 #include "SuiveurLigne.h"
 #include "Mouvement.h"
+#include "capteurIR.h"
 #define VITESSE_ROBOT 0.3
 #define DISTANCE_SUP_CANNETTE 0.07
 #define DISTANCE_RECULE_CANETTE -0.07
@@ -22,6 +23,7 @@ void setup()
   init_suiveurLigne();
   BoardInit();
   initWirelessCommand();
+  initCapteurIR();
   Serial.begin(9600);
   Serial.println("Initialisation du robot bière");
   UCSR2B &= ~(1 << TXEN2);  // RX2 seulement, la pin 16 n'est plus à 5V
@@ -29,6 +31,7 @@ void setup()
 void loop() 
 {
   commandeEsp = lireCommandeSansFil();
+  Serial.println(distanceCapteur());
 // suiveurAfficherCapteurs();
 // delay(50);
   switch (commandeEsp) 
