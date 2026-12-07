@@ -30,7 +30,9 @@ bool distanceRack(float distanceVoulue)
   if(compteurCapteur >=  10)
   {
     compteurCapteur = 0;
-    float volts = analogRead(sensor)*0.0048828125;
+    float volts1 = analogRead(sensor1)*0.0048828125;
+    float volts2  =analogRead(sensor2)*0.0048828125;
+    float volts = volts1 + volts2;
     sum = sum + volts;
     nbreEchantillon++;
   }
