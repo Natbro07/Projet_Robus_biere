@@ -8,7 +8,8 @@
 #include "timer2.h"
 
 // Define model and input pin:
-#define sensor A0 
+#define sensor1 A0 
+#define sensor2 A1 
 
 //fonction 
 bool distanceRack(float distanceVoulue);
