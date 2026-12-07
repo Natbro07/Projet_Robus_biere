@@ -13,3 +13,5 @@
 
 //fonction 
 bool distanceRack(float distanceVoulue);
+float distanceCapteur();
+void initCapteurIR();

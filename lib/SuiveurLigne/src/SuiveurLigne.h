@@ -32,7 +32,6 @@ void suivreLigneDistance(float distance_m, float vitesse);
 
 void suiveurAfficherCapteurs(); // AFFICHE LES VALEURS DES PINS ANALOGUE DES CAPTEURS
 
-bool vois3Lignes();
-
+bool vois3Lignes(); // RETOURNE TRUE SI LES 3 CAPTEURS VOIENT UNE LIGNE
 
 #endif
