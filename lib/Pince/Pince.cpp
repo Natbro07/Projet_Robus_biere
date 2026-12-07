@@ -31,7 +31,7 @@ void prendCan(void){
     while(((digitalRead(PIN_DETECT1) == HIGH)||(digitalRead(PIN_DETECT2) == HIGH))&&(compteurPince <= 125)){
         ferme();
     }
-    delay(100);
+    delay(250);
     stop();
 }
 

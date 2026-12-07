@@ -106,16 +106,14 @@ void avance_m(float distance, float vitesse){
       sortie = 0;
       stable++;
     }
-    Serial.print(sortie);Serial.print(" \n"); 
     sortie = constrain(sortie, -vitesse, vitesse);
-    Serial.print(sortie);Serial.print(" \n"); 
 
     // straightness: if right is ahead of left, speed up left and slow right
     float sync = (0.995 * ENCODER_Read(RIGHT) - ENCODER_Read(LEFT)) * k_sync;
     sync = constrain(sync, -0.1, 0.1);
     if (sortie == 0) sync = 0;   // don't twitch when stopped
-    Serial.print(sortie);
     avance(sortie + sync, sortie - sync);
+    delay(dt_ms);
   }
   arret();
 } 
