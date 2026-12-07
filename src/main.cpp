@@ -9,6 +9,7 @@ Date: 17 novembre 2026
 #include <LibRobus.h>
 #include "SuiveurLigne.h"
 #include "Mouvement.h"
+#include "capteurIR.h"
 #define VITESSE_ROBOT 0.3
 #define DISTANCE_SUP_CANNETTE 0.07
 
@@ -19,12 +20,14 @@ void setup()
   init_suiveurLigne();
   BoardInit();
   initWirelessCommand();
+  initCapteurIR();
   Serial.begin(9600);
   Serial.println("Initialisation du robot bière");
   UCSR2B &= ~(1 << TXEN2);  // RX2 seulement, la pin 16 n'est plus à 5V
 }
 void loop() 
 {
+  /*
   commandeEsp = lireCommandeSansFil();
 // suiveurAfficherCapteurs();
 // delay(50);
@@ -83,6 +86,17 @@ void avancerACannette(cmdEsp cmd)
   {
     case DEMANDE_COCA_COLA:
       tourner_deg(90,VITESSE_ROBOT);
+        while(!vois3Lignes())//il se rend jusqu'à la canette de coca cola
+        {
+          suiveurLigne(VITESSE_ROBOT);
+        }
+        tourner_deg(-15, VITESSE_ROBOT);
+        float dist_canette = 0;
+        for(int i = 0; i<10; i++){
+          tourner_deg(3, VITESSE_ROBOT);
+          dist_canette = ;
+        }
+
       break;
     case DEMANDE_MINUTE_MAID:
       tourner_deg(-90,VITESSE_ROBOT);
@@ -94,4 +108,6 @@ void avancerACannette(cmdEsp cmd)
       Serial.println("Commande inconnue pour avancer vers canette");
          break;        
   }
+  */
+  while(suiveurLigne(VITESSE_ROBOT));
 }
