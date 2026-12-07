@@ -35,6 +35,7 @@ void tourner_deg(float angle, float vitesse, bool arret_final){
   float erreur_totale = 0;
   float erreur_past = cible;
   int   stable = 0;
+  float acceleration = 0.1;
 
   while (stable < 10){   // 10 loops in a row inside tolerance = done
     float dG =  ENCODER_Read(LEFT)  * circonference_roue / 3200.0;
@@ -58,9 +59,12 @@ void tourner_deg(float angle, float vitesse, bool arret_final){
       sortie = 0;
       stable++;
     }
-    sortie = constrain(sortie, -vitesse, vitesse);
+    sortie = acceleration * constrain(sortie, -vitesse, vitesse);
     
     tourne(sortie, -sortie);
+    if (acceleration < 1){
+      acceleration += 0.1;
+    }
     delay(dt_ms);
   }
   if (arret_final) 
@@ -78,6 +82,7 @@ void avance_m(float distance, float vitesse){
   float erreur_totale = 0;
   float erreur_past = cible;
   int   stable = 0;
+  float acceleration = 0.1;
 
   while (stable < 10){
     float dG = ENCODER_Read(LEFT)  * circonference_roue / 3200.0;
@@ -106,13 +111,16 @@ void avance_m(float distance, float vitesse){
       sortie = 0;
       stable++;
     }
-    sortie = constrain(sortie, -vitesse, vitesse);
+    sortie = acceleration * constrain(sortie, -vitesse, vitesse);
 
     // straightness: if right is ahead of left, speed up left and slow right
     float sync = (0.995 * ENCODER_Read(RIGHT) - ENCODER_Read(LEFT)) * k_sync;
     sync = constrain(sync, -0.1, 0.1);
     if (sortie == 0) sync = 0;   // don't twitch when stopped
     avance(sortie + sync, sortie - sync);
+    if (acceleration < 1){
+      acceleration += 0.1;
+    }
     delay(dt_ms);
   }
   arret();

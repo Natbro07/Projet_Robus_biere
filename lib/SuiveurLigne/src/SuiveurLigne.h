@@ -8,7 +8,8 @@ static const uint8_t PIN_GAUCHE = A4;
 static const uint8_t PIN_CENTRE = A5;
 static const uint8_t PIN_DROITE = A6;
 
-static const int SEUIL_LIGNE = 300;
+#define SEUIL_LIGNE 300
+#define PRECISION 1.1
 static const bool LIGNE_VALEUR_HAUTE = true;
 
 // Vitesse max globale
