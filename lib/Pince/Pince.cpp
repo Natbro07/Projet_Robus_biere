@@ -11,8 +11,24 @@ void init_pince(){
     pinMode(PIN_DETECT2, INPUT);
 }
 
+static void ouvre(void){
+    digitalWrite(PIN_FERME, LOW);
+    digitalWrite(PIN_OUVRE, HIGH);
+}
+
+static void ferme(void){
+    digitalWrite(PIN_FERME, HIGH);
+    digitalWrite(PIN_OUVRE, LOW);    
+}
+
+static void stop(void){
+    digitalWrite(PIN_FERME, LOW);
+    digitalWrite(PIN_OUVRE, LOW);    
+}
+
 void prendCan(void){
-    while((digitalRead(PIN_DETECT1) == HIGH)||(digitalRead(PIN_DETECT2) == HIGH)){
+    compteurPince = 0; 
+    while(((digitalRead(PIN_DETECT1) == HIGH)||(digitalRead(PIN_DETECT2) == HIGH))&&(compteurPince <= 125)){
         ferme();
     }
     delay(100);
@@ -25,19 +41,4 @@ void relacheCan(void){
     }
     delay(1000);
     stop();
-}
-
-void ouvre(void){
-    digitalWrite(PIN_FERME, LOW);
-    digitalWrite(PIN_OUVRE, HIGH);
-}
-
-void ferme(void){
-    digitalWrite(PIN_FERME, HIGH);
-    digitalWrite(PIN_OUVRE, LOW);    
-}
-
-void stop(void){
-    digitalWrite(PIN_FERME, LOW);
-    digitalWrite(PIN_OUVRE, LOW);    
 }
