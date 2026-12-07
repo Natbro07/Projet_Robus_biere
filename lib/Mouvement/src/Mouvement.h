@@ -10,7 +10,7 @@ const float vmin = 0.1;
 const float tolerance = 0.03; // pouces (environ 0.5 degré près)
 const int   dt_ms = 10;
 
-const float circonference_rotation = 7.65 * 3.14159; // pouces
+const float circonference_rotation = 7.8 * 3.14159; // pouces
 const float circonference_roue = 3.0 * 3.14159; // pouces
 
 const float kd_avance = 0.0028, ki_avance = 0, kp_avance = 0.04, k_sync = 0.005;
@@ -23,7 +23,7 @@ void avance(float left, float right); // FAIS AVANCER LE ROBOT SANS CORRECTION, 
 
 void tourne(float left, float right); // FAIS TOURNER LE ROBOT SANS CORRECTION, LES INPUTS SONT LES VITESSES DES ROUES
 
-void tourner_deg(float angle, float vitesse); // TOURNE DE x DEGRÉS AVEC PID POUR ANGLE
+void tourner_deg(float angle, float vitesse, bool arret_final = true); // TOURNE DE x DEGRÉS AVEC PID POUR ANGLE
 
 void avance_m(float distance, float vitesse); // AVANCE DE x MÈTRES AVEC PID POUR DISTANCE
 

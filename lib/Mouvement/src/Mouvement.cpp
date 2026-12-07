@@ -25,7 +25,7 @@ void tourne(float left, float right){
   MOTOR_SetSpeed(LEFT, left);
 };
 
-void tourner_deg(float angle, float vitesse){
+void tourner_deg(float angle, float vitesse, bool arret_final){
   ENCODER_Reset(LEFT);
   ENCODER_Reset(RIGHT);
 
@@ -63,7 +63,10 @@ void tourner_deg(float angle, float vitesse){
     tourne(sortie, -sortie);
     delay(dt_ms);
   }
-  arret();
+  if (arret_final) 
+  {
+    arret();
+  }
 }
 
 void avance_m(float distance, float vitesse){

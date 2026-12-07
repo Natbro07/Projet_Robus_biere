@@ -11,9 +11,12 @@ Date: 17 novembre 2026
 #include "Mouvement.h"
 #define VITESSE_ROBOT 0.3
 #define DISTANCE_SUP_CANNETTE 0.07
+#define DISTANCE_RECULE_CANETTE -0.07
 
 cmdEsp commandeEsp = AUCUNE_COMMANDE;
 void avancerACannette(cmdEsp cmd);
+void revenirALouvreur(cmdEsp cmd);
+
 void setup() 
 {
   init_suiveurLigne();
@@ -88,10 +91,25 @@ void avancerACannette(cmdEsp cmd)
       tourner_deg(-90,VITESSE_ROBOT);
       break;
     case DEMANDE_PEACE_TEA:
-      
       break;
     default:
-      Serial.println("Commande inconnue pour avancer vers canette");
-         break;        
+      break;        
   }
+  while(!vois3Lignes())//il se rend jusqu'à la canette
+  {
+    suiveurLigne(VITESSE_ROBOT);
+  }
+ 
+  arret();
+  avance_m(DISTANCE_RECULE_CANETTE,VITESSE_ROBOT);
+  tourner_deg(180,VITESSE_ROBOT);
+  /*while(!voitLigne(PIN_CENTRE))//il se rend jusqu'à la canette
+  {
+    tourner_deg(1,VITESSE_ROBOT,false);
+  }*/
+  
+}
+void revenirALouvreur(cmdEsp cmd)
+{
+
 }
