@@ -52,3 +52,28 @@ bool distanceRack(float distanceVoulue)
   }
   return false; //Avance
 }
+
+float distanceCapteur()
+{
+  float distance = 0; 
+  int nbreAttendue = 10;
+  if(compteurCapteur >=  10)
+  {
+    compteurCapteur = 0;
+    float volts1 = analogRead(sensor1)*0.0048828125;
+    //float volts2  =analogRead(sensor2)*0.0048828125;
+    //float volts = volts1 + volts2;
+    sum = sum + volts1;
+    nbreEchantillon++;
+  }
+  if(nbreEchantillon >= nbreAttendue)
+  {
+    float moy = (sum / nbreAttendue);
+    distance = 30*pow(moy, -1.173);
+    nbreEchantillon = 0;
+    sum = 0;
+    //Serial.print("Distance:");
+    //Serial.println(distance);
+
+  return distance; //Avance
+}
