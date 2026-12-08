@@ -56,6 +56,7 @@ void setup()
 void loop() 
 {
   commandeEsp = lireCommandeSansFil();
+  Serial.println(distanceCapteur());
   if((commandeEsp >= DEMANDE_COCA_COLA) && (commandeEsp <= DEMANDE_PEACE_TEA))
   {
       ENCODER_Reset(LEFT);
@@ -259,6 +260,7 @@ void trouverCanette(cmdEsp cmd)
     tourner_deg(ANGLE_ECHANTILLON_CANETTE,VITESSE_ROBOT);
     tabDistanceCanette[i][0] = distanceCapteur();
     tabDistanceCanette[i][1] = i;
+    Serial.println("D:"+String(tabDistanceCanette[i][0]));
   }
   float distanceCanette = 0;
   int angleCan = getAngleCanette(&distanceCanette);

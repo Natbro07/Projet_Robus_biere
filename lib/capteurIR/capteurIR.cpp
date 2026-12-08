@@ -78,17 +78,17 @@ float distanceCapteur()
     
     //nbreEchantillon++;
     tabDistance[nbreEchantillon++] = volts1;
-    float moy = 0;
-    for(int i = 0; i < nbreAttendue; i++)
+   // float moy = 0;
+  /*  for(int i = 0; i < nbreAttendue; i++)
     {
       moy += tabDistance[i];
-    }
-    moy = moy / nbreAttendue;
-    distance = 30*pow(moy, -1.173);
-    if(nbreEchantillon >= nbreAttendue)
+    }*/
+  //  moy = moy / nbreAttendue;
+    distance = 30*pow(volts1, -1.173);
+ /*   if(nbreEchantillon >= nbreAttendue)
     {
       nbreEchantillon = 0;
-    }
+    }*/
    
 //  }
 
