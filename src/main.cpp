@@ -14,12 +14,14 @@ Date: 17 novembre 2026
 #define VITESSE_ROBOT 0.3
 #define DISTANCE_SUP_CANNETTE 0.07
 #define DISTANCE_RECULE_CANETTE -0.07
-#define DISTANCE_PRENDRE_CANETTE -0.11
+#define DISTANCE_PRENDRE_CANETTE -0.12
+#define DISTANCE_DROP_CANETTE 0.13
 #define DISTANCE_CANETTE 20
-#define NB_ECHANTILLON_CANETTE 15
-#define ANGLE_ECHANTILLON_CANETTE 2
-#define ANGLE_AJUSTEMENT_CAN 9
+#define NB_ECHANTILLON_CANETTE 30
+#define ANGLE_ECHANTILLON_CANETTE 1
+#define ANGLE_AJUSTEMENT_CAN 8
 #define DISTANCE_OUVREUR_CANETTE -0.14
+#define TEMPS_ATTENTE_OUVREUR 8000
 
 
 float tabDistanceCanette[NB_ECHANTILLON_CANETTE][2];
@@ -94,10 +96,7 @@ void avancerACannette(cmdEsp cmd)
   arret();
   avance_m(DISTANCE_RECULE_CANETTE,VITESSE_ROBOT);
   tourner_deg(170,VITESSE_ROBOT);
-  /*while(!voitLigne(PIN_CENTRE))//il se rend jusqu'à la canette
-  {
-    tourner_deg(1,VITESSE_ROBOT,false);
-  }*/
+
   for(int i = 0; i<NB_ECHANTILLON_CANETTE;i++)
   {
     tourner_deg(ANGLE_ECHANTILLON_CANETTE,VITESSE_ROBOT);
@@ -122,7 +121,7 @@ void avancerACannette(cmdEsp cmd)
   {
     case DEMANDE_COCA_COLA:
       avance_m(0.12,VITESSE_ROBOT);
-      while(!voitLigne(PIN_CENTRE)&&!voitLigne(PIN_GAUCHE)&&!voitLigne(PIN_DROITE)) //il se rend jusqu'à l'ouvreur de canette
+      while(!voitLigne(PIN_CENTRE)&&!voitLigne(PIN_GAUCHE)&&!voitLigne(PIN_DROITE)) //il se rend jusqu'à une ligne
       {
         avance_droit(VITESSE_ROBOT);
       }
@@ -130,7 +129,7 @@ void avancerACannette(cmdEsp cmd)
     case DEMANDE_MINUTE_MAID:
       avance_m(DISTANCE_SUP_CANNETTE,VITESSE_ROBOT);
       tourner_deg(-40,VITESSE_ROBOT);
-      while(!voitLigne(PIN_CENTRE)&&!voitLigne(PIN_GAUCHE)&&!voitLigne(PIN_DROITE)) //il se rend jusqu'à l'ouvreur de canette
+      while(!voitLigne(PIN_CENTRE)&&!voitLigne(PIN_GAUCHE)&&!voitLigne(PIN_DROITE)) //il se rend jusqu'à une ligne
       {
         avance_droit(VITESSE_ROBOT);
       }
@@ -138,7 +137,7 @@ void avancerACannette(cmdEsp cmd)
     case DEMANDE_PEACE_TEA:
       avance_m(DISTANCE_SUP_CANNETTE,VITESSE_ROBOT);
       tourner_deg(-40,VITESSE_ROBOT);
-      while(!voitLigne(PIN_CENTRE)&&!voitLigne(PIN_GAUCHE)&&!voitLigne(PIN_DROITE)) //il se rend jusqu'à l'ouvreur de canette
+      while(!voitLigne(PIN_CENTRE)&&!voitLigne(PIN_GAUCHE)&&!voitLigne(PIN_DROITE)) //il se rend jusqu'à une ligne
       {
         avance_droit(VITESSE_ROBOT);
       }
@@ -184,9 +183,17 @@ void revenirALouvreur(cmdEsp cmd)
 
   tourner_deg(-90,VITESSE_ROBOT);
   compteurAvance2s = 0;
-  while(compteurAvance2s <= 120) //il s'éloigne de l'ouvreur de canette pour etre droit
+  while(compteurAvance2s <= 50) //il s'éloigne de l'ouvreur de canette pour etre droit
   {
     suiveurLigne(VITESSE_ROBOT);
+  }
+  while(1) //il recule jusqu'à la ligne
+  {
+    suiveurLigne(VITESSE_ROBOT);
+    if(voitLigne(PIN_CENTRE)&&!voitLigne(PIN_GAUCHE)&&!voitLigne(PIN_DROITE))
+    {
+      break;
+    }
   }
   compteurAvance2s = 0;
   arret();
@@ -196,7 +203,7 @@ void revenirALouvreur(cmdEsp cmd)
   }
   arret();
   avance_m(DISTANCE_OUVREUR_CANETTE,VITESSE_ROBOT);
-  delay(1000); //attendre que la canette soit ouverte
+  delay(TEMPS_ATTENTE_OUVREUR); //attendre que la canette soit ouverte
   while(!vois3Lignes())
   {
     avance_droit(VITESSE_ROBOT);
@@ -208,9 +215,9 @@ void revenirALouvreur(cmdEsp cmd)
   }
   arret();
   tourner_deg(-90,VITESSE_ROBOT);
-  avance_m(DISTANCE_RECULE_CANETTE,VITESSE_ROBOT);
+  avance_m(-DISTANCE_DROP_CANETTE,VITESSE_ROBOT);
   relacheCan();
-  avance_m(DISTANCE_SUP_CANNETTE,VITESSE_ROBOT);
+  avance_m(DISTANCE_DROP_CANETTE,VITESSE_ROBOT);
   tourner_deg(-450,VITESSE_ROBOT);
   
 

@@ -10,7 +10,7 @@ const float vmin = 0.1;
 const float tolerance = 0.03; // pouces (environ 0.5 degré près)
 const int   dt_ms = 10;
 
-const float circonference_rotation = 8 * 3.14159; // pouces
+const float circonference_rotation = 7.9 * 3.14159; // pouces
 const float circonference_roue = 3.0 * 3.14159; // pouces
 
 const float kd_avance = 0.0028, ki_avance = 0, kp_avance = 0.04, k_sync = 0.005;

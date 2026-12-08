@@ -46,13 +46,13 @@ bool suiveurLigne(float vitesse)
             }
             total++;
         }
-        if (count_d > total / 1.25){
+        if (count_d > total / PRECISION){
             // Ligne à droite : virage sec à droite
             virage = VIRAGE_BASE;
             virage_past = 0;
             LAST_SIDE = 2;
         }
-        else if (count_g > total / 1.25){
+        else if (count_g > total / PRECISION){
             // Ligne à gauche : virage sec à gauche
             virage = -VIRAGE_BASE;
             virage_past = 0;
