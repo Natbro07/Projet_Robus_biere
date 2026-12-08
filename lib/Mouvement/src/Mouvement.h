@@ -28,5 +28,6 @@ void tourner_deg(float angle, float vitesse, bool arret_final = true); // TOURNE
 void avance_m(float distance, float vitesse); // AVANCE DE x MÈTRES AVEC PID POUR DISTANCE
 
 void avance_droit(float vitesse); // AVANCE AVEC CORRECTION PROPORTIONNEL SEULEMENT
+void recule_droit(float vitesse);
 
 #endif
