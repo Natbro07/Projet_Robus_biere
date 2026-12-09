@@ -17,11 +17,13 @@ Date: 17 novembre 2026
 #define DISTANCE_PRENDRE_CANETTE -0.12
 #define DISTANCE_DROP_CANETTE 0.13
 #define DISTANCE_CANETTE 20
-#define NB_ECHANTILLON_CANETTE 30
-#define ANGLE_ECHANTILLON_CANETTE 1
-#define ANGLE_AJUSTEMENT_CAN 8
-#define DISTANCE_OUVREUR_CANETTE -0.14
+#define NB_ECHANTILLON_CANETTE 15
+#define ANGLE_ECHANTILLON_CANETTE 2
+#define ANGLE_AJUSTEMENT_CAN 3
+#define ANGLE_AJUSTEMENT_CAN_DROITE 8
+#define DISTANCE_OUVREUR_CANETTE 0.22
 #define TEMPS_ATTENTE_OUVREUR 8000
+#define DISTANCE_PINCE_CAPTEUR 0.11
 
 
 float tabDistanceCanette[NB_ECHANTILLON_CANETTE][2];
@@ -31,7 +33,9 @@ volatile int compteurAvance2s = 0;
 
 void avancerACannette(cmdEsp cmd);
 void revenirALouvreur(cmdEsp cmd);
-int getAngleCanette();
+int getAngleCanette(float *distanceCanette);
+void trouverCanette(cmdEsp cmd);
+bool verifierVariation(float val, float ancienVal);
 
 
 void setup() 
@@ -44,17 +48,27 @@ void setup()
   Serial.begin(9600);
   Serial.println("Initialisation du robot bière");
   UCSR2B &= ~(1 << TXEN2);  // RX2 seulement, la pin 16 n'est plus à 5V
+
+  delay(1000);
   relacheCan();
+ // prendCan(); 
 }
 void loop() 
 {
   commandeEsp = lireCommandeSansFil();
-  
+  Serial.println(distanceCapteur());
   if((commandeEsp >= DEMANDE_COCA_COLA) && (commandeEsp <= DEMANDE_PEACE_TEA))
   {
+      ENCODER_Reset(LEFT);
+      ENCODER_Reset(RIGHT);
       avancerACannette(commandeEsp);
       revenirALouvreur(commandeEsp);
+ //   trouverCanette(commandeEsp);
+   //  tourner_deg(-90,VITESSE_ROBOT);
+
   }
+ 
+
   commandeEsp = AUCUNE_COMMANDE;
 
 }
@@ -95,27 +109,11 @@ void avancerACannette(cmdEsp cmd)
  
   arret();
   avance_m(DISTANCE_RECULE_CANETTE,VITESSE_ROBOT);
-  tourner_deg(170,VITESSE_ROBOT);
-
-  for(int i = 0; i<NB_ECHANTILLON_CANETTE;i++)
-  {
-    tourner_deg(ANGLE_ECHANTILLON_CANETTE,VITESSE_ROBOT);
-   
-    tabDistanceCanette[i][0] = distanceCapteur();
-    tabDistanceCanette[i][1] = i;
  
-     // arret();
-    //  break;
-    
+  tourner_deg(165,VITESSE_ROBOT);
+ 
 
-    
-  
-  }
-  
-  tourner_deg(-((NB_ECHANTILLON_CANETTE*ANGLE_ECHANTILLON_CANETTE)-getAngleCanette()-ANGLE_AJUSTEMENT_CAN),VITESSE_ROBOT);
-
-  avance_m(DISTANCE_PRENDRE_CANETTE,VITESSE_ROBOT);
-  prendCan();
+  trouverCanette(cmd);
   tourner_deg(40,VITESSE_ROBOT);
   switch(cmd)
   {
@@ -127,8 +125,10 @@ void avancerACannette(cmdEsp cmd)
       }
       break;
     case DEMANDE_MINUTE_MAID:
+      avance_m(DISTANCE_SUP_CANNETTE*1.5,VITESSE_ROBOT);
+      tourner_deg(-90,VITESSE_ROBOT);
       avance_m(DISTANCE_SUP_CANNETTE,VITESSE_ROBOT);
-      tourner_deg(-40,VITESSE_ROBOT);
+
       while(!voitLigne(PIN_CENTRE)&&!voitLigne(PIN_GAUCHE)&&!voitLigne(PIN_DROITE)) //il se rend jusqu'à une ligne
       {
         avance_droit(VITESSE_ROBOT);
@@ -136,7 +136,7 @@ void avancerACannette(cmdEsp cmd)
       break;  
     case DEMANDE_PEACE_TEA:
       avance_m(DISTANCE_SUP_CANNETTE,VITESSE_ROBOT);
-      tourner_deg(-40,VITESSE_ROBOT);
+      tourner_deg(-60,VITESSE_ROBOT);
       while(!voitLigne(PIN_CENTRE)&&!voitLigne(PIN_GAUCHE)&&!voitLigne(PIN_DROITE)) //il se rend jusqu'à une ligne
       {
         avance_droit(VITESSE_ROBOT);
@@ -179,11 +179,16 @@ void revenirALouvreur(cmdEsp cmd)
     suiveurLigne(VITESSE_ROBOT);
   }
   arret();
-  avance_m(DISTANCE_SUP_CANNETTE,VITESSE_ROBOT);
+  //avance_m(DISTANCE_SUP_CANNETTE,VITESSE_ROBOT);
 
-  tourner_deg(-90,VITESSE_ROBOT);
+  tourner_deg(-80,VITESSE_ROBOT);
+  while(!voitLigne(PIN_GAUCHE)) //il recule jusqu'à la ligne
+  {
+    tourne(-0.1,0.1);
+  }
+  arret();
   compteurAvance2s = 0;
-  while(compteurAvance2s <= 50) //il s'éloigne de l'ouvreur de canette pour etre droit
+ /* while(compteurAvance2s <= 100) //il s'éloigne de l'ouvreur de canette pour etre droit
   {
     suiveurLigne(VITESSE_ROBOT);
   }
@@ -194,21 +199,24 @@ void revenirALouvreur(cmdEsp cmd)
     {
       break;
     }
-  }
+  }*/
   compteurAvance2s = 0;
   arret();
-  while(!vois3Lignes())
-  {
-    avance_droit(-VITESSE_ROBOT);
-  }
-  arret();
-  avance_m(DISTANCE_OUVREUR_CANETTE,VITESSE_ROBOT);
+  avance_m(-DISTANCE_OUVREUR_CANETTE,VITESSE_ROBOT);
   delay(TEMPS_ATTENTE_OUVREUR); //attendre que la canette soit ouverte
-  while(!vois3Lignes())
+  avance_m(DISTANCE_OUVREUR_CANETTE,VITESSE_ROBOT);
+  tourner_deg(45,VITESSE_ROBOT);
+
+  /*while(!vois3Lignes())
   {
     avance_droit(VITESSE_ROBOT);
   }
   avance_m(0.10,VITESSE_ROBOT);
+  */
+  while(!voitLigne(PIN_CENTRE)&&!voitLigne(PIN_GAUCHE)&&!voitLigne(PIN_DROITE)) //il se rend jusqu'à une ligne
+  {
+    avance_droit(VITESSE_ROBOT);
+  }
   while(!vois3Lignes())
   {
     suiveurLigne(VITESSE_ROBOT);
@@ -224,18 +232,82 @@ void revenirALouvreur(cmdEsp cmd)
 
 
 }
-int getAngleCanette()
+int getAngleCanette(float *distanceCanette)
 {
   float bonneDistance = 1000; 
   int angle = 0;
   for(int i = 0; i<NB_ECHANTILLON_CANETTE;i++)
   {
-    if(tabDistanceCanette[i][0] <= bonneDistance)
+    if(tabDistanceCanette[i][0] < bonneDistance)
     {
       bonneDistance = tabDistanceCanette[i][0];
-      angle = tabDistanceCanette[i][1];
+      angle = (tabDistanceCanette[i][1] + 1)*ANGLE_ECHANTILLON_CANETTE;
+      *distanceCanette = bonneDistance;
     }
   }
   return angle;
 }
 
+void trouverCanette(cmdEsp cmd)
+{
+  for(int i = 0; i<NB_ECHANTILLON_CANETTE;i++)
+  {
+   tabDistanceCanette[i][0] = 0;
+   tabDistanceCanette[i][1] = 0;
+  }
+ for(int i = 0; i<NB_ECHANTILLON_CANETTE;i++)
+  {
+    tourner_deg(ANGLE_ECHANTILLON_CANETTE,VITESSE_ROBOT);
+    tabDistanceCanette[i][0] = distanceCapteur();
+    tabDistanceCanette[i][1] = i;
+    Serial.println("D:"+String(tabDistanceCanette[i][0]));
+  }
+  float distanceCanette = 0;
+  int angleCan = getAngleCanette(&distanceCanette);
+ 
+  tourner_deg(-((NB_ECHANTILLON_CANETTE*ANGLE_ECHANTILLON_CANETTE)-angleCan-ANGLE_AJUSTEMENT_CAN),VITESSE_ROBOT);
+
+
+ /* while(!verifierVariation(distanceCapteur(),distanceCanette))
+  {
+    tourner_deg(-15,VITESSE_ROBOT);
+    for(int i = 0; i<NB_ECHANTILLON_CANETTE;i++)
+    {
+      tourner_deg(ANGLE_ECHANTILLON_CANETTE,VITESSE_ROBOT);
+      
+      tabDistanceCanette[i][0] = distanceCapteur();
+      tabDistanceCanette[i][1] = i;
+    }
+    float distanceCanette = 0;
+    int angleCan = getAngleCanette(&distanceCanette);
+   
+    tourner_deg(-((NB_ECHANTILLON_CANETTE*ANGLE_ECHANTILLON_CANETTE)-angleCan-ANGLE_AJUSTEMENT_CAN),VITESSE_ROBOT);
+      Serial.println("Distance canette:"+String(distanceCanette)+String(distanceCapteur()));
+
+  }*/
+
+  while((distanceCapteur() > DISTANCE_PINCE_CAPTEUR*100))
+  {
+    ENCODER_Reset(LEFT);
+    ENCODER_Reset(RIGHT);
+    recule_droit(VITESSE_ROBOT/2);
+  }
+  avance_m(-0.07,VITESSE_ROBOT);
+  //avance_m(-((distanceCanette/100)-DISTANCE_PINCE_CAPTEUR),VITESSE_ROBOT);
+ /* while(distanceCapteur() > DISTANCE_PINCE_CAPTEUR)
+  {
+    avance_droit(-VITESSE_ROBOT);
+  }*/
+  arret();
+  prendCan();
+}
+
+bool verifierVariation(float val, float ancienVal)
+{
+  const float tolerance = 4.0;
+  if((val < (ancienVal - tolerance))|| (val > (ancienVal + tolerance)))
+  {
+    return false; // La valeur est en dehors de la plage de tolérance
+  }
+  return true; // La valeur est dans la plage de tolérance
+}
