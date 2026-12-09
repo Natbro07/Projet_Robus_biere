@@ -28,21 +28,19 @@
 //     break;
 // }
 cmdEsp lireCommandeSansFil() {
+  cmdEsp commande = AUCUNE_COMMANDE;
+
+  // Vide la file série, mais ne conserve que la première commande valide.
   while (Serial2.available()) {
     const int received = Serial2.read();
-    if (received == '\r' || received == '\n') {
-      continue;
-    }
-
-    if (received >= DEMANDE_COCA_COLA &&
+    if (commande == AUCUNE_COMMANDE &&
+        received >= DEMANDE_COCA_COLA &&
         received <= DEMANDE_PEACE_TEA_OUVERTURE) {
-      return static_cast<cmdEsp>(received);
+      commande = static_cast<cmdEsp>(received);
     }
-
-   
   }
 
-  return AUCUNE_COMMANDE;
+  return commande;
 }
 
 void initWirelessCommand()
