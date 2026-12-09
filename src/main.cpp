@@ -11,7 +11,7 @@ Date: 17 novembre 2026
 #include "Mouvement.h"
 #include "capteurIR.h"
 #include "Pince.h"
-#define VITESSE_ROBOT 0.2
+#define VITESSE_ROBOT 0.3
 #define DISTANCE_SUP_CANNETTE 0.07
 #define DISTANCE_RECULE_CANETTE -0.07
 #define DISTANCE_PRENDRE_CANETTE -0.12
@@ -19,7 +19,7 @@ Date: 17 novembre 2026
 #define DISTANCE_CANETTE 20
 #define NB_ECHANTILLON_CANETTE 15
 #define ANGLE_ECHANTILLON_CANETTE 2
-#define ANGLE_AJUSTEMENT_CAN -1
+#define ANGLE_AJUSTEMENT_CAN 3
 #define ANGLE_AJUSTEMENT_CAN_DROITE 8
 #define DISTANCE_OUVREUR_CANETTE 0.22
 #define TEMPS_ATTENTE_OUVREUR 8000
@@ -63,7 +63,7 @@ void loop()
       ENCODER_Reset(RIGHT);
       avancerACannette(commandeEsp);
       revenirALouvreur(commandeEsp);
-   // trouverCanette(commandeEsp);
+ //   trouverCanette(commandeEsp);
    //  tourner_deg(-90,VITESSE_ROBOT);
 
   }
@@ -292,7 +292,7 @@ void trouverCanette(cmdEsp cmd)
     ENCODER_Reset(RIGHT);
     recule_droit(VITESSE_ROBOT/2);
   }
-  avance_m(-0.055,VITESSE_ROBOT);
+  avance_m(-0.07,VITESSE_ROBOT);
   //avance_m(-((distanceCanette/100)-DISTANCE_PINCE_CAPTEUR),VITESSE_ROBOT);
  /* while(distanceCapteur() > DISTANCE_PINCE_CAPTEUR)
   {
