@@ -25,7 +25,7 @@ void tourne(float left, float right); // FAIS TOURNER LE ROBOT SANS CORRECTION, 
 
 void tourner_deg(float angle, float vitesse, bool arret_final = true); // TOURNE DE x DEGRÉS AVEC PID POUR ANGLE
 
-void avance_m(float distance, float vitesse); // AVANCE DE x MÈTRES AVEC PID POUR DISTANCE
+void avance_m(float distance, float vitesse,bool getOut = false); // AVANCE DE x MÈTRES AVEC PID POUR DISTANCE
 
 void avance_droit(float vitesse); // AVANCE AVEC CORRECTION PROPORTIONNEL SEULEMENT
 void recule_droit(float vitesse);
