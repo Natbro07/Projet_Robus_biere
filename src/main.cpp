@@ -11,15 +11,15 @@ Date: 17 novembre 2026
 #include "Mouvement.h"
 #include "capteurIR.h"
 #include "Pince.h"
-#define VITESSE_ROBOT 0.3
+#define VITESSE_ROBOT 0.2
 #define DISTANCE_SUP_CANNETTE 0.07
 #define DISTANCE_RECULE_CANETTE -0.07
 #define DISTANCE_PRENDRE_CANETTE -0.12
-#define DISTANCE_DROP_CANETTE 0.13
+#define DISTANCE_DROP_CANETTE 0.05
 #define DISTANCE_CANETTE 20
 #define NB_ECHANTILLON_CANETTE 15
 #define ANGLE_ECHANTILLON_CANETTE 2
-#define ANGLE_AJUSTEMENT_CAN 3
+#define ANGLE_AJUSTEMENT_CAN 2
 #define ANGLE_AJUSTEMENT_CAN_DROITE 8
 #define DISTANCE_OUVREUR_CANETTE 0.22
 #define TEMPS_ATTENTE_OUVREUR 8000
@@ -135,7 +135,7 @@ void avancerACannette(cmdEsp cmd)
       }
       break;  
     case DEMANDE_PEACE_TEA:
-      avance_m(DISTANCE_SUP_CANNETTE,VITESSE_ROBOT);
+      avance_m(DISTANCE_SUP_CANNETTE*1.3,VITESSE_ROBOT);
       tourner_deg(-60,VITESSE_ROBOT);
       while(!voitLigne(PIN_CENTRE)&&!voitLigne(PIN_GAUCHE)&&!voitLigne(PIN_DROITE)) //il se rend jusqu'à une ligne
       {
@@ -181,7 +181,7 @@ void revenirALouvreur(cmdEsp cmd)
   arret();
   //avance_m(DISTANCE_SUP_CANNETTE,VITESSE_ROBOT);
 
-  tourner_deg(-80,VITESSE_ROBOT);
+  tourner_deg(-80,0.1);
   while(!voitLigne(PIN_GAUCHE)) //il recule jusqu'à la ligne
   {
     tourne(-0.1,0.1);
@@ -202,7 +202,7 @@ void revenirALouvreur(cmdEsp cmd)
   }*/
   compteurAvance2s = 0;
   arret();
-  avance_m(-DISTANCE_OUVREUR_CANETTE,VITESSE_ROBOT);
+  avance_m(-DISTANCE_OUVREUR_CANETTE,VITESSE_ROBOT,true);
   delay(TEMPS_ATTENTE_OUVREUR); //attendre que la canette soit ouverte
   avance_m(DISTANCE_OUVREUR_CANETTE,VITESSE_ROBOT);
   tourner_deg(45,VITESSE_ROBOT);
@@ -292,7 +292,7 @@ void trouverCanette(cmdEsp cmd)
     ENCODER_Reset(RIGHT);
     recule_droit(VITESSE_ROBOT/2);
   }
-  avance_m(-0.07,VITESSE_ROBOT);
+  avance_m(-0.075,VITESSE_ROBOT);
   //avance_m(-((distanceCanette/100)-DISTANCE_PINCE_CAPTEUR),VITESSE_ROBOT);
  /* while(distanceCapteur() > DISTANCE_PINCE_CAPTEUR)
   {

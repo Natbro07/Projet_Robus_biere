@@ -7,6 +7,7 @@ float encodeur_gauche = 0;
 float encodeur_droit_past = 0;
 float encodeur_gauche_past = 0;
 float erreur_total_avancer = 0.0, erreur_past_avancer = 0.0;
+volatile int compteurGetOut = 0;
 
 
 
@@ -73,10 +74,10 @@ void tourner_deg(float angle, float vitesse, bool arret_final){
   }
 }
 
-void avance_m(float distance, float vitesse){
+void avance_m(float distance, float vitesse,bool getOut = false){
   ENCODER_Reset(LEFT);
   ENCODER_Reset(RIGHT);
-
+  compteurGetOut = 0;
   float cible = distance * 39.37;   // meters -> inches
 
   float erreur_totale = 0;
@@ -122,6 +123,10 @@ void avance_m(float distance, float vitesse){
       acceleration += 0.1;
     }
     delay(dt_ms);
+    if(compteurGetOut >= 400 && getOut)
+    {
+      break;
+    }
   }
   arret();
 } 

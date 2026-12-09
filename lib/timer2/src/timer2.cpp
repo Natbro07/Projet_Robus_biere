@@ -10,6 +10,7 @@ int compteurTimer2 = 0;
 extern volatile int compteurCapteur;
 extern volatile int compteurAvance2s;
 extern volatile int compteurPince;
+extern volatile int compteurGetOut;
 //créer vos variables ici
 
 /* 
@@ -54,6 +55,7 @@ void interruptionTimer2()
   compteurCapteur++;
   compteurAvance2s++;
   compteurPince++;
+  compteurGetOut++; 
 }
 
 /*
